@@ -17,9 +17,24 @@ import lime.lime_tabular
 from pathlib import Path
 import sys
 import os
+import subprocess
 
 # Add src to path for imports
 sys.path.append(os.path.join(os.path.dirname(__file__), '..', 'src'))
+sys.path.append(os.path.join(os.path.dirname(__file__), '..'))
+
+# Import setup function
+try:
+    from setup_for_streamlit import streamlit_setup_with_progress, check_models_exist, check_data_exists
+except ImportError:
+    # Fallback if setup script is not available
+    def streamlit_setup_with_progress():
+        pass
+    def check_models_exist():
+        return []
+    def check_data_exists():
+        return []
+
 from data.preprocessing import CreditDataPreprocessor
 from interpretability.explainer import ModelExplainer
 
@@ -64,30 +79,61 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 
+def ensure_setup():
+    """Ensure all required files exist before loading."""
+    missing_models = check_models_exist()
+    missing_data = check_data_exists()
+
+    if missing_models or missing_data:
+        st.warning("⚠️ Setting up the application for first use...")
+        streamlit_setup_with_progress()
+
+        # Recheck after setup
+        missing_models = check_models_exist()
+        missing_data = check_data_exists()
+
+        if missing_models or missing_data:
+            st.error("❌ Setup failed. Some required files are still missing.")
+            st.error(f"Missing models: {missing_models}")
+            st.error(f"Missing data: {missing_data}")
+            st.stop()
+
 @st.cache_data
 def load_models_and_data():
     """Load models and preprocessors."""
-    models_path = Path("models")
-    
-    # Load models
-    xgb_model = joblib.load(models_path / "XGBoost_model.joblib")
-    lgb_model = joblib.load(models_path / "LightGBM_model.joblib")
-    
-    # Load preprocessors
-    preprocessor = CreditDataPreprocessor()
-    preprocessor.load_preprocessors()
-    
-    # Load feature names
-    feature_names = joblib.load(models_path / "feature_names.joblib")
-    
-    # Load sample data for LIME
-    data_path = Path("data/processed")
-    X_train = pd.read_csv(data_path / "X_train.csv")
-    
-    return {
-        'XGBoost': xgb_model,
-        'LightGBM': lgb_model
-    }, preprocessor, feature_names, X_train
+    try:
+        models_path = Path("models")
+
+        # Check if model files exist
+        if not (models_path / "XGBoost_model.joblib").exists():
+            st.error("❌ Model files not found. Please ensure the setup is complete.")
+            st.info("💡 This usually happens on first deployment. The app will set up automatically.")
+            st.stop()
+
+        # Load models
+        xgb_model = joblib.load(models_path / "XGBoost_model.joblib")
+        lgb_model = joblib.load(models_path / "LightGBM_model.joblib")
+
+        # Load preprocessors
+        preprocessor = CreditDataPreprocessor()
+        preprocessor.load_preprocessors()
+
+        # Load feature names
+        feature_names = joblib.load(models_path / "feature_names.joblib")
+
+        # Load sample data for LIME
+        data_path = Path("data/processed")
+        X_train = pd.read_csv(data_path / "X_train.csv")
+
+        return {
+            'XGBoost': xgb_model,
+            'LightGBM': lgb_model
+        }, preprocessor, feature_names, X_train
+
+    except Exception as e:
+        st.error(f"❌ Error loading models and data: {e}")
+        st.info("💡 This might be the first run. Setting up the application...")
+        st.stop()
 
 
 @st.cache_data
@@ -299,16 +345,28 @@ def display_model_performance(evaluation_metrics, cv_results):
 def main():
     """Main dashboard function."""
     # Header
-    st.markdown('<h1 class="main-header">💳 Explainable AI Credit Scoring</h1>', 
+    st.markdown('<h1 class="main-header">💳 Explainable AI Credit Scoring</h1>',
                 unsafe_allow_html=True)
-    
+
+    # Ensure setup is complete
+    ensure_setup()
+
     # Load models and data
     try:
         models, preprocessor, feature_names, X_train = load_models_and_data()
         evaluation_metrics, cv_results = load_evaluation_results()
     except Exception as e:
-        st.error(f"Error loading models and data: {e}")
-        st.stop()
+        st.error(f"❌ Error loading models and data: {e}")
+        st.info("💡 Switching to demo mode. Please refresh the page later when setup is complete.")
+
+        # Import and run fallback app
+        try:
+            from fallback_app import main as fallback_main
+            fallback_main()
+            return
+        except ImportError:
+            st.error("Demo mode not available. Please check the deployment.")
+            st.stop()
     
     # Sidebar for navigation
     st.sidebar.title("🧭 Navigation")

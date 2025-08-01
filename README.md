@@ -3,13 +3,19 @@
 [![Python Version](https://img.shields.io/badge/python-3.8%2B-blue.svg)](https://python.org)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Code Style: Black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
-[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://streamlit.io)
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://explainable-ai-credit-scoring.streamlit.app/)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Streamlit%20Cloud-FF4B4B?style=flat&logo=streamlit)](https://explainable-ai-credit-scoring.streamlit.app/)
 
 A comprehensive machine learning system for credit scoring with advanced model interpretability features, built with XGBoost, LightGBM, SHAP, and LIME.
 
+## 🌐 **[Try the Live Demo!](https://explainable-ai-credit-scoring.streamlit.app/)**
+
+Experience the full functionality of our Explainable AI Credit Scoring System through our interactive web application deployed on Streamlit Cloud.
+
 ## 📋 Table of Contents
 
-- [🎯 Project Overview](#-project-overview)
+- [� **Live Demo**](https://explainable-ai-credit-scoring.streamlit.app/) ⭐
+- [�🎯 Project Overview](#-project-overview)
 - [✨ Key Features](#-key-features)
 - [🏗️ Project Structure](#️-project-structure)
 - [⚡ Quick Start](#-quick-start)
@@ -32,6 +38,16 @@ This project demonstrates how machine learning can be used responsibly in financ
 - Showcase model interpretability techniques (SHAP, LIME)
 - Implement proper ML pipeline with evaluation and validation
 - Create production-ready web application for ML models
+
+### 🌟 **Quick Demo Preview**
+
+<div align="center">
+
+**🚀 [Experience the Live Demo](https://explainable-ai-credit-scoring.streamlit.app/)**
+
+*Interactive web application with real-time predictions and explanations*
+
+</div>
 
 ## ✨ Key Features
 
@@ -156,6 +172,11 @@ make docker-run
 
 🌐 **Access the dashboard at:** `http://localhost:8501`
 
+### 🚀 **Or Try the Live Demo**
+**[👉 Launch Live Demo](https://explainable-ai-credit-scoring.streamlit.app/)**
+
+No installation required! Experience the full functionality of our Explainable AI system directly in your browser.
+
 ## � Installation
 
 ### System Requirements
@@ -207,6 +228,20 @@ The project uses the following key libraries:
 - **🔄 Cross-Validation**: 3-fold stratified validation confirms model stability
 - **📊 Feature Importance**: Credit score, income, and delinquencies are top predictors
 
+### Performance Visualizations
+
+#### 📈 **ROC Curves Comparison**
+![ROC Curves](docs/roc_curves_comparison.png)
+*ROC curves comparing XGBoost and LightGBM model performance*
+
+#### 📊 **Model Metrics Comparison**
+![Metrics Comparison](docs/metrics_comparison.png)
+*Comprehensive comparison of key performance metrics across models*
+
+#### 🎯 **Precision-Recall Curves**
+![PR Curves](docs/pr_curves_comparison.png)
+*Precision-Recall curves showing model performance on imbalanced data*
+
 ## 🔍 Explainability Features
 
 ### SHAP (SHapley Additive exPlanations)
@@ -227,6 +262,24 @@ The project uses the following key libraries:
 - **🎛️ Interactive Controls**: Adjust input parameters and see explanation changes
 - **📱 Responsive Design**: Works on desktop and mobile devices
 
+### Explainability Visualizations
+
+#### 🌍 **SHAP Summary Plot**
+![SHAP Summary](docs/LightGBM_shap_summary.png)
+*SHAP summary plot showing global feature importance and impact distribution*
+
+#### 💧 **SHAP Waterfall Plot**
+![SHAP Waterfall](docs/LightGBM_shap_waterfall.png)
+*SHAP waterfall plot explaining individual prediction with feature contributions*
+
+#### 🔍 **LIME Local Explanations**
+![LIME Explanation](docs/LightGBM_lime_explanation.png)
+*LIME explanation showing local feature importance for individual predictions*
+
+#### 📊 **Confusion Matrix**
+![Confusion Matrix](docs/LightGBM_confusion_matrix.png)
+*Model performance visualization showing prediction accuracy breakdown*
+
 ## 🌐 Web Dashboard
 
 The Streamlit dashboard provides an intuitive interface for interacting with the credit scoring models:
@@ -240,13 +293,31 @@ The Streamlit dashboard provides an intuitive interface for interacting with the
 - **📱 Responsive Design**: Professional UI that works across devices
 
 ### Dashboard Screenshots
-*Note: Add screenshots of your dashboard here*
+
+#### 🏠 **Home Page**
+![Dashboard Home](docs/dashboard_home.png)
+*Main dashboard interface showing project overview and key metrics*
+
+#### 🔮 **Prediction Interface**
+![Prediction Interface](docs/dashboard_prediction.png)
+*Interactive loan application form with real-time predictions*
+
+#### 🔍 **SHAP Explanations**
+![SHAP Explanations](docs/dashboard_shap.png)
+*SHAP waterfall plot showing feature contributions to predictions*
+
+#### 📊 **Model Performance**
+![Model Performance](docs/dashboard_performance.png)
+*Comprehensive model evaluation metrics and comparisons*
 
 ```bash
-# Launch the dashboard
+# Launch the dashboard locally
 make dashboard
 # OR
 streamlit run dashboard/app.py
+
+# Or try the live demo
+# https://explainable-ai-credit-scoring.streamlit.app/
 ```
 
 ## � Documentation
@@ -511,6 +582,26 @@ SOFTWARE.
 **🔗 Connect with the maintainer:**
 [![GitHub](https://img.shields.io/badge/GitHub-midlaj--muhammed-blue?style=flat&logo=github)](https://github.com/midlaj-muhammed)
 
-**📧 Questions or suggestions? [Open an issue](https://github.com/midlaj-muhammed/Explainable-AI-Credit-Scoring-System/issues) or start a [discussion](https://github.com/midlaj-muhammed/Explainable-AI-Credit-Scoring-System/discussions)!**
+**🌐 [Try the Live Demo](https://explainable-ai-credit-scoring.streamlit.app/) | 📧 [Open an Issue](https://github.com/midlaj-muhammed/Explainable-AI-Credit-Scoring-System/issues) | 💬 [Start a Discussion](https://github.com/midlaj-muhammed/Explainable-AI-Credit-Scoring-System/discussions)**
 
 </div>
+
+---
+
+## 🌟 **Experience the Live Demo**
+
+### 🚀 **[👉 Launch Interactive Demo](https://explainable-ai-credit-scoring.streamlit.app/)**
+
+**No installation required!** Try our Explainable AI Credit Scoring System directly in your browser:
+
+- 📋 **Fill out a loan application** with realistic borrower details
+- 🤖 **Choose your model** (XGBoost or LightGBM)
+- ⚡ **Get instant predictions** with approval/rejection decisions
+- 🔍 **Explore explanations** using SHAP and LIME visualizations
+- 📊 **Compare model performance** and view detailed metrics
+
+**Perfect for:**
+- 🎓 **Students** learning about explainable AI
+- 👩‍💼 **Professionals** exploring responsible AI in finance
+- 🔬 **Researchers** studying model interpretability
+- 💼 **Decision makers** understanding AI transparency

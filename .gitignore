@@ -98,8 +98,8 @@ dmypy.json
 # Project specific
 data/raw/*
 !data/raw/.gitkeep
-models/*.pkl
-models/*.joblib
+# models/*.pkl  # Commented out to include models in git for Streamlit deployment
+# models/*.joblib  # Commented out to include models in git for Streamlit deployment
 logs/
 *.log
 
