@@ -1,0 +1,104 @@
+# Configuration file for Explainable AI Credit Scoring System
+
+# Data Configuration
+data:
+  raw_data_path: "data/raw/"
+  processed_data_path: "data/processed/"
+  synthetic_data_path: "data/synthetic/"
+  train_test_split: 0.8
+  validation_split: 0.2
+  random_state: 42
+
+# Synthetic Data Generation
+synthetic_data:
+  n_samples: 10000
+  n_features: 20
+  default_rate: 0.15  # 15% default rate (imbalanced)
+  noise_level: 0.1
+
+# Data Preprocessing
+preprocessing:
+  handle_missing: true
+  missing_strategy: "median"  # for numerical, "most_frequent" for categorical
+  scale_features: true
+  scaling_method: "standard"  # standard, minmax, robust
+  encode_categorical: true
+  encoding_method: "target"  # onehot, target, ordinal
+
+# SMOTE Configuration
+smote:
+  apply: true
+  sampling_strategy: "auto"  # balance to majority class
+  k_neighbors: 5
+  random_state: 42
+
+# Model Configuration
+models:
+  xgboost:
+    objective: "binary:logistic"
+    eval_metric: "auc"
+    max_depth: 6
+    learning_rate: 0.1
+    n_estimators: 100
+    subsample: 0.8
+    colsample_bytree: 0.8
+    random_state: 42
+    
+  lightgbm:
+    objective: "binary"
+    metric: "auc"
+    boosting_type: "gbdt"
+    num_leaves: 31
+    learning_rate: 0.1
+    n_estimators: 100
+    subsample: 0.8
+    colsample_bytree: 0.8
+    random_state: 42
+
+# Hyperparameter Optimization
+hyperopt:
+  method: "optuna"  # optuna, grid_search, random_search
+  n_trials: 100
+  timeout: 3600  # 1 hour
+  cv_folds: 5
+
+# Model Evaluation
+evaluation:
+  primary_metric: "roc_auc"
+  additional_metrics: ["accuracy", "precision", "recall", "f1"]
+  cv_folds: 5
+  test_size: 0.2
+  random_state: 42
+
+# Interpretability Configuration
+interpretability:
+  shap:
+    explainer_type: "tree"  # tree, linear, kernel
+    max_evals: 1000
+    check_additivity: false
+    
+  lime:
+    mode: "tabular"
+    training_labels: [0, 1]
+    feature_selection: "auto"
+    discretize_continuous: true
+    n_samples: 5000
+
+# Dashboard Configuration
+dashboard:
+  title: "Explainable AI Credit Scoring"
+  port: 8501
+  theme: "light"
+  max_file_size: 200  # MB
+  
+# Model Persistence
+model_storage:
+  models_path: "models/"
+  save_format: "joblib"  # joblib, pickle
+  versioning: true
+  
+# Logging Configuration
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/credit_scoring.log"

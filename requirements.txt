@@ -1,0 +1,40 @@
+# Core ML Libraries
+pandas
+numpy
+scikit-learn
+xgboost
+lightgbm
+
+# Data Handling and Preprocessing
+imbalanced-learn
+category-encoders
+
+# Model Interpretability
+shap
+lime
+
+# Visualization
+matplotlib
+seaborn
+plotly
+
+# Web Framework
+streamlit
+streamlit-aggrid
+
+# Model Persistence and Utilities
+joblib
+
+# Data Generation (for synthetic dataset)
+faker
+
+# Development and Testing
+pytest
+pytest-cov
+
+# Configuration Management
+python-dotenv
+pyyaml
+
+# Progress Tracking
+tqdm
